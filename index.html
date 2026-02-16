@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Dragon Ball Z</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/estilos.css" />
+</head>
+
+<body class="bg-light">
+    <div id="app">
+        <header class="container py-3">
+            <h2 class="text-center text-white mb-4"> El maravilloso mundo de Harry Potter </h2>
+        </header>
+
+        <section class="container-fluid text-center">
+
+            <!-- BUSCADOR -->
+            <div class="container my-3">
+                <input type="text" class="form-control" placeholder="Buscar personaje..." v-model="busqueda">
+            </div>
+
+            <!-- BARRA DE PROGRESO -->
+            <div class="container mb-3">
+                <p>Total encontrados: {{ totalFiltrados }} / {{ totalPersonajes }}</p>
+                <div class="progress">
+                    <div class="progress-bar bg-success" role="progressbar" :style="{width: porcentaje + '%'}">
+                        {{ porcentaje }}%
+                    </div>
+                </div>
+            </div>
+
+            <!-- BOTONES FILTRO -->
+            <div class="container my-4">
+                <div class="card border rounded p-3">
+                    <div class="d-flex justify-content-around flex-wrap gap-2">
+                        <button class="btn btn-success" @click="filtrarPorCategoria('Gryffindor')">Gryffindor</button>
+                        <button class="btn btn-success" @click="filtrarPorCategoria('Slytherin')">Slytherin</button>
+                        <button class="btn btn-success" @click="filtrarPorCategoria('Ravenclaw')">Ravenclaw</button>
+                        <button class="btn btn-success" @click="filtrarPorCategoria('Hufflepuff')">Hufflepuff</button>
+                        <button class="btn btn-dark" @click="filtrarPorCategoria('Todos')">Todos</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MENSAJE SI NO HAY RESULTADOS -->
+            <div v-if="totalFiltrados === 0" class="alert alert-warning">
+                No se encontraron personajes
+            </div>
+
+            <!-- CATÁLOGO -->
+            <div class="row justify-content-center">
+                <div class="card col-md-3 m-2 p-3" v-for="(personaje, index) in personajesFiltrados"
+                    :key="personaje.id">
+
+                    <img class="card-img-top" :src="personaje.image ? personaje.image : 'img/no-image.png'"
+                        style="height:250px; object-fit:contain">
+
+                    <div class="card-body">
+                        <h5 class="card-title" v-text="personaje.name"></h5>
+
+                        <p v-html="'<strong>Casa:</strong> ' + personaje.house"></p>
+                        <p><strong>Actor:</strong> {{ personaje.actor }}</p>
+
+                        <button class="btn btn-primary btn-sm" @click="verDetalle(personaje)">
+                            Ver más
+                        </button>
+
+                        <button class="btn btn-warning btn-sm ms-2" @click="editarPersonaje(index)">
+                            Editar
+                        </button>
+
+                        <button class="btn btn-danger btn-sm ms-2" @click="eliminarPersonaje(index)">
+                            Eliminar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </div>
+
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/funciones.js"></script>
+</body>
+
+</html>

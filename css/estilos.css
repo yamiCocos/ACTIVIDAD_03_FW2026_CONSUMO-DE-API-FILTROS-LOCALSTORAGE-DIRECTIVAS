@@ -1,0 +1,153 @@
+/* ===== FONDO GENERAL ===== */
+body {
+    background: linear-gradient(to bottom, #0E1A40, #000000);
+    font-family: 'Georgia', serif;
+    color: #f5f5f5;
+    min-height: 100vh;
+}
+
+/* ===== TITULO PRINCIPAL ===== */
+h2 {
+    background: linear-gradient(90deg, #740001, #1A472A);
+    color: #D4AF37;
+    padding: 12px;
+    border-radius: 10px;
+    text-align: center;
+    border: 2px solid #D4AF37;
+    letter-spacing: 2px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.6);
+}
+
+/* ===== TARJETAS ===== */
+.card {
+    background: linear-gradient(145deg, #1A1A2E, #16213E);
+    border: 1px solid #D4AF37;
+    border-radius: 18px;
+    transition: all 0.4s ease;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(212, 175, 55, 0.5);
+}
+
+/* ===== IMAGEN TARJETA ===== */
+.card-img-top {
+    height: 250px;
+    object-fit: contain;
+    background: radial-gradient(circle, #000000, #0E1A40);
+    border-bottom: 1px solid #D4AF37;
+}
+
+/* ===== TITULO TARJETA ===== */
+.card-title {
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: #FFD800;
+}
+
+/* ===== BOTON VER MAS (GRYFFINDOR) ===== */
+.btn-primary {
+    background-color: #740001;
+    border: none;
+    border-radius: 25px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: #ae0001;
+    transform: scale(1.05);
+}
+
+/* ===== BOTON EDITAR (HUFFLEPUFF) ===== */
+.btn-warning {
+    background-color: #FFD800;
+    color: #000;
+    border-radius: 25px;
+    font-weight: bold;
+}
+
+/* ===== BOTON ELIMINAR ===== */
+.btn-danger {
+    border-radius: 25px;
+}
+
+/* ===== BOTONES DE FILTRO (SLYTHERIN) ===== */
+.btn-success {
+    background-color: #1A472A;
+    border: none;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+.btn-success:hover {
+    background-color: #2a623d;
+    transform: scale(1.05);
+}
+
+/* ===== BOTON TODOS ===== */
+.btn-dark {
+    border-radius: 20px;
+}
+
+/* ===== INPUT BUSCADOR ===== */
+.form-control {
+    border-radius: 25px;
+    border: 2px solid #D4AF37;
+    background-color: #16213E;
+    color: white;
+}
+
+.form-control:focus {
+    box-shadow: 0 0 10px #D4AF37;
+    border-color: #FFD800;
+}
+
+/* ===== BARRA DE PROGRESO ===== */
+.progress {
+    height: 25px;
+    border-radius: 20px;
+    border: 1px solid #D4AF37;
+    background-color: #1A1A2E;
+}
+
+.progress-bar {
+    background: linear-gradient(90deg, #D4AF37, #FFD800);
+    color: #000;
+    font-weight: bold;
+}
+
+/* ===== ALERTA ===== */
+.alert-warning {
+    background-color: #FFD800;
+    color: #000;
+    font-weight: bold;
+    border-radius: 15px;
+}
+
+/* ===== MODAL ===== */
+.modal-content {
+    background: linear-gradient(145deg, #1A1A2E, #16213E);
+    border: 2px solid #D4AF37;
+    border-radius: 20px;
+    color: white;
+}
+
+.modal-header {
+    background: linear-gradient(90deg, #740001, #1A472A);
+    border-bottom: 1px solid #D4AF37;
+}
+
+.modal-title {
+    color: #FFD800;
+    font-weight: bold;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .card-img-top {
+        height: 220px;
+    }
+}
